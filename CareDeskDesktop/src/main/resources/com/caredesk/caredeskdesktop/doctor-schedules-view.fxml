@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.caredesk.caredeskdesktop.DoctorSchedulesController"
+            prefWidth="1050"
+            prefHeight="650"
+            styleClass="workspace">
+
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="Back to Dashboard"
+                        onAction="#handleBack"/>
+
+                <Label text="Doctor Schedule Management"
+                       styleClass="page-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="refreshButton"
+                        text="Refresh All"
+                        onAction="#handleRefresh"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="addButton" styleClass="accent"
+                        text="Add Schedule"
+                        onAction="#handleAdd"/>
+
+                <Button fx:id="editButton"
+                        text="Edit Selected"
+                        onAction="#handleEdit"/>
+
+                <Button fx:id="detailsButton"
+                        text="View Details"
+                        onAction="#handleDetails"/>
+
+                <Button fx:id="deleteButton"
+                        text="Delete Selected"
+                        onAction="#handleDelete"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+                <Label text="Doctor ID:"/>
+
+                <TextField fx:id="doctorFilterField"
+                           promptText="Doctor ID"
+                           prefWidth="140"/>
+
+                <Label text="Day:"/>
+
+                <TextField fx:id="dayFilterField"
+                           promptText="e.g. mon"
+                           prefWidth="150"/>
+
+                <Button fx:id="filterButton"
+                        text="Filter"
+                        onAction="#handleFilter"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <TableView fx:id="schedulesTable"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn"
+                                 text="ID"
+                                 prefWidth="90"/>
+                    <TableColumn fx:id="doctorColumn"
+                                 text="Doctor ID"
+                                 prefWidth="180"/>
+                    <TableColumn fx:id="dayColumn"
+                                 text="Day of Week"
+                                 prefWidth="220"/>
+                    <TableColumn fx:id="startColumn"
+                                 text="Start Time"
+                                 prefWidth="200"/>
+                    <TableColumn fx:id="endColumn"
+                                 text="End Time"
+                                 prefWidth="200"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel"
+                   wrapText="true"
+                   styleClass="secondary-text"/>
+        </VBox>
+    </center>
+
+</BorderPane>

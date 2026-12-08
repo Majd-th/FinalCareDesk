@@ -1,0 +1,135 @@
+
+syntax = "proto3";
+
+package caredesk;
+
+option java_multiple_files = true;
+option java_package = "com.caredesk.caredesk.grpc";
+option java_outer_classname = "CareDeskProto";
+
+// gRPC service for doctor schedules and appointments.
+service CareDeskGrpcService {
+
+  // Unary: retrieve all schedules belonging to a doctor.
+  rpc GetDoctorSchedule (DoctorScheduleRequest)
+      returns (DoctorScheduleResponse);
+
+  // Unary: retrieve a doctor's appointments.
+  rpc GetDoctorAppointments (DoctorAppointmentsRequest)
+      returns (DoctorAppointmentsResponse);
+
+  // Server streaming: receive appointments one at a time.
+  rpc StreamDoctorAppointments (DoctorAppointmentsRequest)
+      returns (stream AppointmentMessage);
+
+  rpc ListDoctorDirectory (StaffListRequest) returns (DoctorDirectoryResponse);
+  rpc ListPatients (StaffListRequest) returns (PatientListResponse);
+  rpc GetAppointment (GetAppointmentRequest) returns (VersionedAppointment);
+  rpc BookAppointment (BookAppointmentRequest) returns (VersionedAppointment);
+  rpc UpdateAppointmentStatus (UpdateAppointmentStatusRequest) returns (VersionedAppointment);
+  rpc ListMedicalNotes (StaffListRequest) returns (MedicalNoteListResponse);
+  rpc CreateMedicalNote (CreateMedicalNoteRequest) returns (MedicalNoteMessage);
+}
+
+message DoctorScheduleRequest {
+  int64 doctor_id = 1;
+}
+
+message DoctorScheduleResponse {
+  repeated DoctorScheduleMessage schedules = 1;
+}
+
+message DoctorScheduleMessage {
+  int64 id = 1;
+  int64 doctor_id = 2;
+  string day_of_week = 3;
+  string start_time = 4;
+  string end_time = 5;
+}
+
+message DoctorAppointmentsRequest {
+  int64 doctor_id = 1;
+  // Empty status means all appointment statuses.
+  string status = 2;
+}
+
+message DoctorAppointmentsResponse {
+  repeated AppointmentMessage appointments = 1;
+}
+
+message AppointmentMessage {
+  int64 id = 1;
+  int64 patient_id = 2;
+  string patient_name = 3;
+  int64 doctor_id = 4;
+  string doctor_name = 5;
+  string appointment_time = 6;
+  int32 duration_minutes = 7;
+  string status = 8;
+}
+
+message StaffListRequest {}
+
+message DoctorDirectoryResponse {
+  repeated DoctorDirectoryEntryMessage doctors = 1;
+}
+
+message DoctorDirectoryEntryMessage {
+  int64 user_id = 1;
+  string full_name = 2;
+}
+
+message PatientListResponse {
+  repeated PatientMessage patients = 1;
+}
+
+message PatientMessage {
+  int64 patient_id = 1;
+  string national_id = 2;
+  string full_name = 3;
+  string date_of_birth = 4;
+  string phone_number = 5;
+  optional string allergies = 6;
+  string status = 7;
+  string message = 8;
+}
+
+message GetAppointmentRequest {
+  int64 appointment_id = 1;
+}
+
+message BookAppointmentRequest {
+  int64 patient_id = 1;
+  int64 doctor_id = 2;
+  string appointment_time = 3;
+  int32 duration_minutes = 4;
+}
+
+message UpdateAppointmentStatusRequest {
+  int64 appointment_id = 1;
+  string status = 2;
+  optional int64 version = 3;
+}
+
+message VersionedAppointment {
+  AppointmentMessage appointment = 1;
+  int64 version = 2;
+}
+
+message CreateMedicalNoteRequest {
+  int64 appointment_id = 1;
+  string diagnosis = 2;
+  optional string prescription = 3;
+}
+
+message MedicalNoteListResponse {
+  repeated MedicalNoteMessage notes = 1;
+}
+
+message MedicalNoteMessage {
+  int64 note_id = 1;
+  int64 appointment_id = 2;
+  string diagnosis = 3;
+  optional string prescription = 4;
+  string new_status = 5;
+}

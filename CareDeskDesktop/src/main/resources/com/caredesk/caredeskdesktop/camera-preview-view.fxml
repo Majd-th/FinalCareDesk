@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.caredesk.caredeskdesktop.CameraPreviewController"
+            prefWidth="850"
+            prefHeight="650"
+            styleClass="workspace">
+
+    <top>
+        <VBox alignment="CENTER" spacing="8"
+              styleClass="masthead">
+            <padding>
+                <Insets top="18" right="20" bottom="18" left="20"/>
+            </padding>
+
+            <Label text="Camera Preview"
+                   styleClass="page-title"/>
+
+            <Label text="Position your face in the camera frame"
+                   styleClass="secondary-text"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <padding>
+                <Insets top="20" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <StackPane styleClass="camera-frame" minWidth="736" minHeight="421" maxWidth="736" maxHeight="421">
+                <ImageView fx:id="cameraImageView" fitWidth="720" fitHeight="405" preserveRatio="true"/>
+            </StackPane>
+
+            <Label fx:id="statusLabel"
+                   text="Waiting for camera..."
+                   styleClass="secondary-text"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="25" left="20"/>
+            </padding>
+
+            <Button text="Back"
+                    onAction="#handleBack"
+                    prefWidth="120"/>
+
+            <Button text="Capture"
+                    onAction="#handleCapture"
+                    prefWidth="150"
+                    styleClass="accent"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.caredesk.caredeskdesktop.UsersController"
+      styleClass="workspace" prefWidth="850" prefHeight="600" spacing="12">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="User Management" styleClass="page-title"/>
+    <HBox spacing="8">
+        <Button fx:id="backButton" text="Back to dashboard" onAction="#handleBack"/>
+        <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh"/>
+        <Button fx:id="addButton" text="Add User" onAction="#handleAdd" visible="false" managed="false"/>
+        <Button fx:id="editButton" text="Edit User" onAction="#handleEdit"/>
+        <Button fx:id="deleteButton" text="Delete User" onAction="#handleDelete"/>
+    </HBox>
+    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="No staff accounts to display."/></placeholder>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Full name" prefWidth="240"/>
+            <TableColumn fx:id="emailColumn" text="Email" prefWidth="340"/>
+            <TableColumn fx:id="roleColumn" text="Role" prefWidth="160"/>
+            <TableColumn fx:id="activeColumn" text="Status" prefWidth="100"/>
+        </columns>
+    </TableView>
+    <GridPane fx:id="form" styleClass="form-panel" hgap="12" vgap="8" visible="false" managed="false">
+        <TextField fx:id="fullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Full name" labelFor="$fullNameField" GridPane.rowIndex="0"/>
+        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Email" labelFor="$emailField" GridPane.rowIndex="1"/>
+        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label fx:id="passwordLabel" text="Password" labelFor="$passwordField" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="roleField" promptText="Select a role" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Role" labelFor="$roleField" GridPane.rowIndex="3"/>
+        <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <Button fx:id="saveButton" text="Create user" styleClass="accent" onAction="#handleCreate"/>
+            <Button text="Cancel" onAction="#handleCancel"/>
+        </HBox>
+    </GridPane>
+    <Label fx:id="statusLabel" wrapText="true"/>
+</VBox>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.caredesk.caredeskdesktop.MedicalNotesController"
+            prefWidth="1050"
+            prefHeight="650"
+            styleClass="workspace">
+
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+
+                <Button text="Back to Dashboard"
+                        onAction="#handleBack"/>
+
+                <Label text="Medical Notes Management"
+                       styleClass="page-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="refreshButton"
+                        text="Refresh"
+                        onAction="#handleRefresh"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+
+                <Button fx:id="addButton" styleClass="accent"
+                        text="Add Medical Note"
+                        onAction="#handleAdd"/>
+
+                <Button fx:id="editButton"
+                        text="Edit Selected"
+                        onAction="#handleEdit"/>
+
+                <Button fx:id="detailsButton"
+                        text="View Details"
+                        onAction="#handleDetails"/>
+
+                <Button fx:id="deleteButton"
+                        text="Delete Selected"
+                        onAction="#handleDelete"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+
+                <Label text="Appointment ID:"/>
+
+                <TextField fx:id="appointmentFilterField"
+                           promptText="Filter by appointment ID"
+                           prefWidth="200"/>
+
+                <Button fx:id="filterButton"
+                        text="Filter"
+                        onAction="#handleFilter"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <TableView fx:id="notesTable"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+
+                    <TableColumn fx:id="idColumn"
+                                 text="Note ID"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="appointmentColumn"
+                                 text="Appointment ID"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="diagnosisColumn"
+                                 text="Diagnosis"
+                                 prefWidth="260"/>
+
+                    <TableColumn fx:id="prescriptionColumn"
+                                 text="Prescription"
+                                 prefWidth="300"/>
+
+                    <TableColumn fx:id="statusColumn"
+                                 text="New Status"
+                                 prefWidth="160"/>
+
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel"
+                   wrapText="true"
+                   styleClass="secondary-text"/>
+        </VBox>
+    </center>
+
+</BorderPane>

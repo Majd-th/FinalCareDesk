@@ -1,0 +1,36 @@
+.workspace {
+    -fx-background-color: #f6f8fc;
+    -fx-font-family: "Segoe UI";
+}
+
+.page-title, .brand {
+    -fx-text-fill: #173454;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.brand { -fx-font-size: 30px; }
+.secondary-text { -fx-text-fill: #465b72; }
+.error-text { -fx-text-fill: #a42623; }
+
+.masthead, .sidebar, .form-panel, .toolbar {
+    -fx-background-color: white;
+    -fx-border-color: #d9e2ed;
+}
+
+.masthead { -fx-border-width: 0 0 1 0; }
+.sidebar { -fx-border-width: 0 1 0 0; }
+.sidebar .button { -fx-alignment: center-left; }
+.form-panel, .toolbar {
+    -fx-padding: 12;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.camera-frame {
+    -fx-background-color: #17283c;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+    -fx-min-width: 500;
+    -fx-min-height: 365;
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.caredesk.caredeskdesktop.LoginController"
+      alignment="CENTER"
+      spacing="14"
+      prefWidth="500"
+      prefHeight="450"
+      styleClass="workspace">
+
+    <padding>
+        <Insets top="35" right="60" bottom="35" left="60"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="12" maxWidth="360" styleClass="form-panel">
+        <Label text="CareDesk"
+               styleClass="brand"/>
+
+        <Label text="Hospital Management System"
+               styleClass="secondary-text"/>
+
+        <VBox spacing="8" maxWidth="340">
+            <Label text="Email Address"/>
+            <TextField fx:id="emailField"
+                       promptText="Enter your email"
+                       prefHeight="38"/>
+        </VBox>
+
+        <VBox spacing="8" maxWidth="340">
+            <Label text="Password"/>
+            <PasswordField fx:id="passwordField"
+                           promptText="Enter your password"
+                           prefHeight="38"/>
+        </VBox>
+
+        <Label fx:id="errorLabel"
+               text=""
+               wrapText="true"
+               maxWidth="340"
+               styleClass="error-text"/>
+
+        <Button fx:id="loginButton"
+                text="Login"
+                onAction="#handleLogin"
+                prefWidth="340"
+                prefHeight="42"
+                styleClass="accent"/>
+        <Button fx:id="faceLoginButton" text="Login with Face"
+                onAction="#handleFaceLogin"
+                prefWidth="340"
+                prefHeight="42"/>
+        <Label text="Authorized staff only"
+               styleClass="secondary-text"/>
+
+    </VBox>
+</VBox>

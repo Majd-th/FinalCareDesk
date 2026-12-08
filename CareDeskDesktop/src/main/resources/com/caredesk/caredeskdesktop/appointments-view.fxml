@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.caredesk.caredeskdesktop.AppointmentsController"
+            prefWidth="1150"
+            prefHeight="650"
+            styleClass="workspace">
+
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="Back to Dashboard"
+                        onAction="#handleBack"/>
+
+                <Label text="Appointment Management"
+                       styleClass="page-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="refreshButton"
+                        text="Refresh All"
+                        onAction="#handleRefresh"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="bookButton" styleClass="accent"
+                        text="Book Appointment"
+                        onAction="#handleBook"/>
+
+                <Button fx:id="detailsButton"
+                        text="View Details"
+                        onAction="#handleDetails"/>
+
+                <Button fx:id="statusButton"
+                        text="Update Status"
+                        onAction="#handleUpdateStatus"/>
+
+                <Button fx:id="deleteButton"
+                        text="Delete Selected"
+                        onAction="#handleDelete"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+                <Label text="Doctor Name:"/>
+
+                <TextField fx:id="doctorFilterField"
+                           promptText="Enter doctor name"
+                           prefWidth="180"/>
+
+                <Label text="Status:"/>
+
+                <TextField fx:id="statusFilterField"
+                           promptText="e.g. SCHEDULED"
+                           prefWidth="150"/>
+
+                <Button fx:id="filterButton"
+                        text="Filter"
+                        onAction="#handleFilter"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <TableView fx:id="appointmentsTable"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn"
+                                 text="ID"
+                                 prefWidth="65"/>
+                    <TableColumn fx:id="patientColumn"
+                                 text="Patient"
+                                 prefWidth="180"/>
+                    <TableColumn fx:id="doctorColumn"
+                                 text="Doctor"
+                                 prefWidth="180"/>
+                    <TableColumn fx:id="timeColumn"
+                                 text="Date &amp; Time"
+                                 prefWidth="225"/>
+                    <TableColumn fx:id="durationColumn"
+                                 text="Duration (min)"
+                                 prefWidth="130"/>
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel"
+                   wrapText="true"
+                   styleClass="secondary-text"/>
+        </VBox>
+    </center>
+
+</BorderPane>

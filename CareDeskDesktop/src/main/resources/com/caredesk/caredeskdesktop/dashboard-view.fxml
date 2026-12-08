@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.caredesk.caredeskdesktop.DashboardController"
+            prefWidth="850"
+            prefHeight="550"
+            styleClass="workspace">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              styleClass="masthead">
+
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <Label text="CareDesk"
+                   styleClass="page-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="userLabel"
+                   styleClass="secondary-text"/>
+
+            <Button text="Logout"
+                    onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="12"
+              prefWidth="200"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="25" right="15" bottom="20" left="15"/>
+            </padding>
+
+            <Label text="Workspace"
+                   styleClass="secondary-text"/>
+
+            <Button text="Dashboard" styleClass="accent"
+                    maxWidth="Infinity"
+                    onAction="#handleDashboard"/>
+
+            <Button text="Patients"
+                    maxWidth="Infinity"
+                    onAction="#handlePatients"/>
+
+            <Button text="Appointments"
+                    maxWidth="Infinity"
+                    onAction="#handleAppointments"/>
+
+            <Button text="Doctor Schedules"
+                    maxWidth="Infinity"
+                    onAction="#handleSchedules"/>
+
+            <Button text="Medical Notes"
+                    maxWidth="Infinity"
+                    onAction="#handleMedicalNotes"/>
+
+            <Button fx:id="usersButton" text="User Management" visible="false" managed="false"
+                    maxWidth="Infinity" onAction="#handleUsers"/>
+
+            <Button text="Register Face"
+                    maxWidth="Infinity"
+                    onAction="#handleRegisterFace"/>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox alignment="CENTER"
+              spacing="18">
+
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <Label text="Welcome to CareDesk"
+                   styleClass="page-title"/>
+
+            <Label fx:id="welcomeLabel"
+                   styleClass="secondary-text"/>
+
+            <Label text="Select a section from the sidebar to get started."
+                   wrapText="true"
+                   styleClass="secondary-text"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

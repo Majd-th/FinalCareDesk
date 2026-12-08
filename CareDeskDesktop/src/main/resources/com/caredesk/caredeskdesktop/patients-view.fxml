@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.caredesk.caredeskdesktop.PatientsController"
+            prefWidth="1050"
+            prefHeight="650"
+            styleClass="workspace">
+
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="Back to Dashboard"
+                        onAction="#handleBack"/>
+
+                <Label text="Patient Management"
+                       styleClass="page-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="refreshButton"
+                        text="Refresh"
+                        onAction="#handleRefresh"/>
+            </HBox>
+
+            <HBox styleClass="toolbar" spacing="10">
+                <Button fx:id="addButton" styleClass="accent"
+                        text="Add Patient"
+                        onAction="#handleAdd"/>
+
+                <Button fx:id="editButton"
+                        text="Edit Selected"
+                        onAction="#handleEdit"/>
+
+                <Button fx:id="deleteButton"
+                        text="Delete Selected"
+                        onAction="#handleDelete"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <TableView fx:id="patientsTable"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn"
+                                 text="ID"
+                                 prefWidth="65"/>
+                    <TableColumn fx:id="nationalIdColumn"
+                                 text="National ID"
+                                 prefWidth="140"/>
+                    <TableColumn fx:id="nameColumn"
+                                 text="Full Name"
+                                 prefWidth="180"/>
+                    <TableColumn fx:id="dobColumn"
+                                 text="Date of Birth"
+                                 prefWidth="140"/>
+                    <TableColumn fx:id="phoneColumn"
+                                 text="Phone"
+                                 prefWidth="135"/>
+                    <TableColumn fx:id="allergiesColumn"
+                                 text="Allergies"
+                                 prefWidth="175"/>
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="110"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel"
+                   text=""
+                   wrapText="true"
+                   styleClass="secondary-text"/>
+        </VBox>
+    </center>
+
+</BorderPane>
